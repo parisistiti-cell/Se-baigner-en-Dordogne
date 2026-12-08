@@ -7424,6 +7424,14 @@ if (btnToggleLieux) {
                 return;
             }
 
+            const fixe = allSpots.find(s => s.isBarycentre && (s.positionFixe || roadtripEnCoursNom === 'saint_paul_de_vence'));
+            if (fixe) {
+                const cs = customSpots.find(s => s.isBarycentre);
+                [fixe, cs].forEach(s => { if (s) { s.lat = 43.700611; s.lng = 7.125306; } });
+                if (markers[fixe.id]) markers[fixe.id].setLatLng([43.700611, 7.125306]);
+                return;
+            }
+
             const point = await ajusterSurTerreFerme(centre.lat, centre.lng);
             if (idRequete !== compteurBarycentre) return; // le carnet a changé entretemps : résultat obsolète
 
