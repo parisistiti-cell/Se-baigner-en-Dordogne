@@ -7388,6 +7388,8 @@ if (btnToggleLieux) {
                 // qui écrase normalement toute la description par le texte generique ci-dessus.
                 const liensConserves = (Array.isArray(spotExistant.desc) ? spotExistant.desc : [])
                     .filter(ligne => typeof ligne === 'string' && /^https?:\/\//i.test(ligne.trim()));
+                // Camp de base fixé dans le JSON (positionFixe) : position et texte conservés.
+                if (!spotExistant.positionFixe) {
                 spotExistant.lat = point.lat;
                 spotExistant.lng = point.lng;
                 spotExistant.desc = liensConserves.length ? [...desc, ...liensConserves] : desc;
@@ -7395,6 +7397,7 @@ if (btnToggleLieux) {
                 const cs = customSpots.find(s => s.isBarycentre);
                 if (cs) { cs.lat = point.lat; cs.lng = point.lng; cs.desc = spotExistant.desc; if (!cs.img) cs.img = BARYCENTRE_IMG; }
                 if (markers[spotExistant.id]) markers[spotExistant.id].setLatLng([point.lat, point.lng]);
+                }
             } else {
                 const spot = {
                     id: idBary,
